@@ -16,31 +16,98 @@
   <meta name="twitter:description" content="Circuit Sort - Screw Puzzle is a casual mobile puzzle game where you unscrew and sort bolts to clear each board." />
   <meta name="twitter:image" content="https://orehruoy.com/assets/apps/circuit-sort/icon/icon.png" />
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      color-scheme: light;
+      --bg: #f4f8fc;
+      --card: #ffffff;
+      --ink: #142033;
+      --muted: #3d4d63;
+      --line: #d5e2ef;
+      --accent: #0b6e4f;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       line-height: 1.5;
-      background: #0f1419;
-      color: #e8eef5;
+      background: var(--bg);
+      color: var(--ink);
     }
-    main {
-      max-width: 40rem;
+    a { color: #0b5cad; }
+    .top {
+      max-width: 68rem;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
     }
-    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.75rem; }
-    p { margin: 0 0 1rem; color: #c5d0dc; }
-    ul { margin: 0 0 1.25rem; padding-left: 1.2rem; color: #c5d0dc; }
-    a { color: #7dd3fc; }
+    .top a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    main {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 3.5rem;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem 1.5rem;
+      margin: 0.5rem 0 1.75rem;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(20, 32, 51, 0.12);
+      flex-shrink: 0;
+    }
+    .hero-copy { flex: 1 1 16rem; min-width: 0; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 0.4rem; }
+    .lede { margin: 0 0 1rem; color: var(--muted); font-size: 1.08rem; max-width: 40rem; }
+    .store-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 0.9rem; }
+    .store-badge { display: inline-flex; line-height: 0; }
+    .store-badge img { display: block; height: 44px; width: auto; }
+    .shots-section { margin: 0.5rem 0 1.75rem; }
+    .shots-section h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+    .shots {
+      display: flex;
+      gap: 0.85rem;
+      overflow-x: auto;
+      padding: 0.15rem 0.15rem 0.85rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shot {
+      margin: 0;
+      flex: 0 0 168px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.4rem;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
     .card {
-      background: #1a222c;
-      border: 1px solid #2a3542;
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 1.25rem;
       margin: 1.25rem 0;
     }
+    .card p, .card li { color: var(--muted); }
+    h1, h2 { color: var(--ink); }
+    ul { margin: 0 0 1.25rem; padding-left: 1.2rem; }
     .links a { display: inline-block; margin-right: 1rem; margin-top: 0.5rem; }
+    @media (min-width: 900px) {
+      .shot { flex-basis: 180px; }
+    }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FMWJ81DMMD"></script>
@@ -58,13 +125,47 @@
   <script src="https://orehruoy.com/consent.js" defer></script>
 </head>
 <body>
+  <nav class="top" aria-label="Primary">
+    <a href="https://orehruoy.com/">OrehRuoy</a>
+    <a href="https://orehruoy.com/#circuit-sort">All apps</a>
+  </nav>
   <main>
-    <h1>Circuit Sort - Screw Puzzle</h1>
-    <p>
-      <strong>Circuit Sort - Screw Puzzle</strong> is a casual mobile puzzle game.
-      Unscrew bolts, sort them into the right bins, and clear each circuit board
-      without getting jammed.
-    </p>
+    <section class="hero">
+      <img class="app-icon" src="https://orehruoy.com/assets/apps/circuit-sort/icon/icon.webp" alt="Circuit Sort app icon" width="96" height="96" />
+      <div class="hero-copy">
+        <h1>Circuit Sort - Screw Puzzle</h1>
+        <p class="lede">Unscrew bolts, sort them into the right color bins, and clear each circuit board without getting jammed.</p>
+        <div class="store-row">
+          <a class="store-badge apple" href="https://apps.apple.com/us/app/circuit-sort-screw-puzzle/id6789962999" target="_blank" rel="noopener noreferrer">
+            <img src="https://orehruoy.com/assets/badges/app-store.svg" alt="Download on the App Store" width="120" height="40" />
+          </a>
+          <a class="store-badge play" href="https://play.google.com/store/apps/details?id=com.circuitsort.screwpuzzle" target="_blank" rel="noopener noreferrer">
+            <img src="https://orehruoy.com/assets/badges/google-play.png" alt="Get it on Google Play" width="135" height="40" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shots-section" aria-label="Circuit Sort screenshots">
+      <h2>Screenshots</h2>
+      <div class="shots">
+        <figure class="shot">
+          <img src="https://orehruoy.com/assets/apps/circuit-sort/screenshots/01-unscrew-and-sort.webp" alt="Circuit Sort screenshot: unscrew and sort, match every screw to its color slot" width="720" height="1280" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="shot">
+          <img src="https://orehruoy.com/assets/apps/circuit-sort/screenshots/02-175-plus-levels.webp" alt="Circuit Sort screenshot: 175+ levels of tricky circuit board puzzles" width="720" height="1280" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="shot">
+          <img src="https://orehruoy.com/assets/apps/circuit-sort/screenshots/03-arcade-mode.webp" alt="Circuit Sort screenshot: arcade mode with endless boards and rising intensity" width="720" height="1280" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="shot">
+          <img src="https://orehruoy.com/assets/apps/circuit-sort/screenshots/04-chain-your-combos.webp" alt="Circuit Sort screenshot: chain your combos by clearing plates back to back" width="720" height="1280" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="shot">
+          <img src="https://orehruoy.com/assets/apps/circuit-sort/screenshots/05-unlock-new-skins.webp" alt="Circuit Sort screenshot: unlock new skins to style your screws and bins" width="720" height="1280" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
 
     <div class="card">
       <p><strong>What this app is for</strong></p>
@@ -80,7 +181,6 @@
     </div>
 
     <p class="links">
-      <a href="https://play.google.com/store/apps/details?id=com.circuitsort.screwpuzzle">Google Play</a>
       <a href="./privacy-policy.html">Privacy Policy</a>
       <a href="./support.html">Support</a>
     </p>
